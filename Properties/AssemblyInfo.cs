@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("_3ero2026PVI")]
+[assembly: AssemblyTitle("Dylan_Artavia_examen2")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Chiquita Brands")]
-[assembly: AssemblyProduct("_3ero2026PVI")]
-[assembly: AssemblyCopyright("Copyright © Chiquita Brands 2026")]
+[assembly: AssemblyCompany("")]
+[assembly: AssemblyProduct("Dylan_Artavia_examen2")]
+[assembly: AssemblyCopyright("Copyright ©  2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
-[assembly: Guid("7447ca97-90fd-492c-a85c-e9adeb3c66cb")]
+[assembly: Guid("6d9e54f3-6888-4cec-b8ee-804f3c8c14ad")]
 
 // Version information for an assembly consists of the following four values:
 //
