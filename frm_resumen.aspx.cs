@@ -25,15 +25,31 @@ namespace _3ero2026PVI
             strAsociado = txtAsociado.Text;
             intHoras = Convert.ToInt32(txtHoras.Text);
 
-            intBruto = intSalario * intHoras;
-            intCCSS = intBruto * 0.09;
-            intBanco = intBruto * 0.01;
+            //wsNomina.wsPlanilla obPlanilla = new wsNomina.wsPlanilla();
+            wsLocalPlanilla.wsPlanilla obPlanilla = new wsLocalPlanilla.wsPlanilla();
+
+            intBruto = obPlanilla.metBruto(intSalario , intHoras);
+
+            intCCSS = obPlanilla.metCCSS(intBruto);
+
+            intBanco = obPlanilla.metBanco(intBruto); 
             if (strAsociado == "SI")
-                intAso = intBruto * 0.05;
+                intAso = obPlanilla.metAsociacion(intBruto);
             else
                 intAso = 0;
 
-            intNeto = intBruto - intCCSS - intAso - intBanco;
+            intNeto = obPlanilla.metNeto(intBruto , intCCSS , intAso , intBanco);
+
+
+            //intBruto = intSalario * intHoras;
+            //intCCSS = intBruto * 0.09;
+            //intBanco = intBruto * 0.01;
+            //if (strAsociado == "SI")
+            //    intAso = intBruto * 0.05;
+            //else
+            //    intAso = 0;
+
+            //intNeto = intBruto - intCCSS - intAso - intBanco;
 
             txtApagar.Text = intNeto.ToString();
             txtBruto.Text = intBruto.ToString();

@@ -1,0 +1,18 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="_3ero2026PVI.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="_3ero2026PVI_wsNomina_wsPlanilla" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://maynor.somee.com/wsPlanilla.asmx</Value>
+    </Setting>
+    <Setting Name="_3ero2026PVI_wsOper_wsOperaciones" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://maynor.somee.com/wsoperaciones.asmx</Value>
+    </Setting>
+    <Setting Name="_3ero2026PVI_wsLocalPlanilla_wsPlanilla" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://localhost:44366/wsPlanilla.asmx</Value>
+    </Setting>
+    <Setting Name="_3ero2026PVI_wsLocalOperaciones_wsOperaciones" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://localhost:44366/wsOperaciones.asmx</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

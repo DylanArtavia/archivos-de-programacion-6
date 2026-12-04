@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="metSuma">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intNum1" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="intNum2" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metSumaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="metSumaResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metResta">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intNum1" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="intNum2" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metRestaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="metRestaResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metMulti">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intNum1" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="intNum2" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metMultiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="metMultiResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="int" type="s:int" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="metSumaSoapIn">
+    <wsdl:part name="parameters" element="tns:metSuma" />
+  </wsdl:message>
+  <wsdl:message name="metSumaSoapOut">
+    <wsdl:part name="parameters" element="tns:metSumaResponse" />
+  </wsdl:message>
+  <wsdl:message name="metRestaSoapIn">
+    <wsdl:part name="parameters" element="tns:metResta" />
+  </wsdl:message>
+  <wsdl:message name="metRestaSoapOut">
+    <wsdl:part name="parameters" element="tns:metRestaResponse" />
+  </wsdl:message>
+  <wsdl:message name="metMultiSoapIn">
+    <wsdl:part name="parameters" element="tns:metMulti" />
+  </wsdl:message>
+  <wsdl:message name="metMultiSoapOut">
+    <wsdl:part name="parameters" element="tns:metMultiResponse" />
+  </wsdl:message>
+  <wsdl:message name="metSumaHttpGetIn">
+    <wsdl:part name="intNum1" type="s:string" />
+    <wsdl:part name="intNum2" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metSumaHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="metRestaHttpGetIn">
+    <wsdl:part name="intNum1" type="s:string" />
+    <wsdl:part name="intNum2" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metRestaHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="metMultiHttpGetIn">
+    <wsdl:part name="intNum1" type="s:string" />
+    <wsdl:part name="intNum2" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metMultiHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="metSumaHttpPostIn">
+    <wsdl:part name="intNum1" type="s:string" />
+    <wsdl:part name="intNum2" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metSumaHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="metRestaHttpPostIn">
+    <wsdl:part name="intNum1" type="s:string" />
+    <wsdl:part name="intNum2" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metRestaHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="metMultiHttpPostIn">
+    <wsdl:part name="intNum1" type="s:string" />
+    <wsdl:part name="intNum2" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metMultiHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:portType name="wsOperacionesSoap">
+    <wsdl:operation name="metSuma">
+      <wsdl:input message="tns:metSumaSoapIn" />
+      <wsdl:output message="tns:metSumaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metResta">
+      <wsdl:input message="tns:metRestaSoapIn" />
+      <wsdl:output message="tns:metRestaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metMulti">
+      <wsdl:input message="tns:metMultiSoapIn" />
+      <wsdl:output message="tns:metMultiSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="wsOperacionesHttpGet">
+    <wsdl:operation name="metSuma">
+      <wsdl:input message="tns:metSumaHttpGetIn" />
+      <wsdl:output message="tns:metSumaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metResta">
+      <wsdl:input message="tns:metRestaHttpGetIn" />
+      <wsdl:output message="tns:metRestaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metMulti">
+      <wsdl:input message="tns:metMultiHttpGetIn" />
+      <wsdl:output message="tns:metMultiHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="wsOperacionesHttpPost">
+    <wsdl:operation name="metSuma">
+      <wsdl:input message="tns:metSumaHttpPostIn" />
+      <wsdl:output message="tns:metSumaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metResta">
+      <wsdl:input message="tns:metRestaHttpPostIn" />
+      <wsdl:output message="tns:metRestaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metMulti">
+      <wsdl:input message="tns:metMultiHttpPostIn" />
+      <wsdl:output message="tns:metMultiHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsOperacionesSoap" type="tns:wsOperacionesSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="metSuma">
+      <soap:operation soapAction="http://tempuri.org/metSuma" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metResta">
+      <soap:operation soapAction="http://tempuri.org/metResta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metMulti">
+      <soap:operation soapAction="http://tempuri.org/metMulti" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsOperacionesSoap12" type="tns:wsOperacionesSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="metSuma">
+      <soap12:operation soapAction="http://tempuri.org/metSuma" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metResta">
+      <soap12:operation soapAction="http://tempuri.org/metResta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metMulti">
+      <soap12:operation soapAction="http://tempuri.org/metMulti" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsOperacionesHttpGet" type="tns:wsOperacionesHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="metSuma">
+      <http:operation location="/metSuma" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metResta">
+      <http:operation location="/metResta" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metMulti">
+      <http:operation location="/metMulti" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsOperacionesHttpPost" type="tns:wsOperacionesHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="metSuma">
+      <http:operation location="/metSuma" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metResta">
+      <http:operation location="/metResta" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metMulti">
+      <http:operation location="/metMulti" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsOperaciones">
+    <wsdl:port name="wsOperacionesSoap" binding="tns:wsOperacionesSoap">
+      <soap:address location="http://maynor.somee.com/wsoperaciones.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsOperacionesSoap12" binding="tns:wsOperacionesSoap12">
+      <soap12:address location="http://maynor.somee.com/wsoperaciones.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsOperacionesHttpGet" binding="tns:wsOperacionesHttpGet">
+      <http:address location="http://maynor.somee.com/wsoperaciones.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsOperacionesHttpPost" binding="tns:wsOperacionesHttpPost">
+      <http:address location="http://maynor.somee.com/wsoperaciones.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

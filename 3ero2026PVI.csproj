@@ -68,10 +68,40 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="ejercicio1.aspx" />
+    <Content Include="frm_Consulta.aspx" />
+    <Content Include="frm_empleados_bd.aspx" />
     <Content Include="frm_empleados_cookies.aspx" />
     <Content Include="frm_horas.aspx" />
     <Content Include="frm_horas_cookies.aspx" />
+    <Content Include="frm_Operaciones.aspx" />
     <Content Include="frm_resumen.aspx" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="index.html" />
+    <Content Include="Web References\wsLocalOperaciones\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </Content>
+    <None Include="Web References\wsLocalOperaciones\wsOperaciones.wsdl" />
+    <None Include="Web References\wsLocalPlanilla\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\wsLocalPlanilla\wsPlanilla.disco" />
+    <None Include="Web References\wsLocalOperaciones\wsOperaciones.disco" />
+    <Content Include="Web References\wsNomina\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </Content>
+    <None Include="Web References\wsLocalPlanilla\wsPlanilla.wsdl" />
+    <None Include="Web References\wsNomina\wsPlanilla.disco" />
+    <Content Include="Web References\wsOper\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </Content>
+    <None Include="Web References\wsOper\wsoperaciones.disco" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -81,6 +111,20 @@
     </Compile>
     <Compile Include="ejercicio1.aspx.designer.cs">
       <DependentUpon>ejercicio1.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Consulta.aspx.cs">
+      <DependentUpon>frm_Consulta.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm_Consulta.aspx.designer.cs">
+      <DependentUpon>frm_Consulta.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm_empleados_bd.aspx.cs">
+      <DependentUpon>frm_empleados_bd.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm_empleados_bd.aspx.designer.cs">
+      <DependentUpon>frm_empleados_bd.aspx</DependentUpon>
     </Compile>
     <Compile Include="frm_empleados_cookies.aspx.cs">
       <DependentUpon>frm_empleados_cookies.aspx</DependentUpon>
@@ -103,6 +147,13 @@
     <Compile Include="frm_horas_cookies.aspx.designer.cs">
       <DependentUpon>frm_horas_cookies.aspx</DependentUpon>
     </Compile>
+    <Compile Include="frm_Operaciones.aspx.cs">
+      <DependentUpon>frm_Operaciones.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm_Operaciones.aspx.designer.cs">
+      <DependentUpon>frm_Operaciones.aspx</DependentUpon>
+    </Compile>
     <Compile Include="frm_resumen.aspx.cs">
       <DependentUpon>frm_resumen.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -111,15 +162,94 @@
       <DependentUpon>frm_resumen.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\wsLocalOperaciones\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\wsLocalPlanilla\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\wsNomina\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\wsOper\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+    <None Include="Web References\wsNomina\wsPlanilla.wsdl" />
+    <None Include="Web References\wsOper\wsoperaciones.wsdl" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
     <None Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://maynor.somee.com/wsoperaciones.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\wsOper\</RelPath>
+      <UpdateFromURL>http://maynor.somee.com/wsoperaciones.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>_3ero2026PVI_wsOper_wsOperaciones</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://maynor.somee.com/wsPlanilla.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\wsNomina\</RelPath>
+      <UpdateFromURL>http://maynor.somee.com/wsPlanilla.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>_3ero2026PVI_wsNomina_wsPlanilla</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="https://localhost:44366/wsOperaciones.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\wsLocalOperaciones\</RelPath>
+      <UpdateFromURL>https://localhost:44366/wsOperaciones.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>_3ero2026PVI_wsLocalOperaciones_wsOperaciones</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="https://localhost:44366/wsPlanilla.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\wsLocalPlanilla\</RelPath>
+      <UpdateFromURL>https://localhost:44366/wsPlanilla.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>_3ero2026PVI_wsLocalPlanilla_wsPlanilla</CachedSettingsPropName>
+    </WebReferenceUrl>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

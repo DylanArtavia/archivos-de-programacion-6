@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="metBruto">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intSalario" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="intHoras" type="s:double" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metBrutoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="metBrutoResult" type="s:double" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metCCSS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intSalario" type="s:double" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metCCSSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="metCCSSResult" type="s:double" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metBanco">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intSalario" type="s:double" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metBancoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="metBancoResult" type="s:double" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metAsociacion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intSalario" type="s:double" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metAsociacionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="metAsociacionResult" type="s:double" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metNeto">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intBruto" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="intCCSS" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="intBanco" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="intAsociacion" type="s:double" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="metNetoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="metNetoResult" type="s:double" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="double" type="s:double" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="metBrutoSoapIn">
+    <wsdl:part name="parameters" element="tns:metBruto" />
+  </wsdl:message>
+  <wsdl:message name="metBrutoSoapOut">
+    <wsdl:part name="parameters" element="tns:metBrutoResponse" />
+  </wsdl:message>
+  <wsdl:message name="metCCSSSoapIn">
+    <wsdl:part name="parameters" element="tns:metCCSS" />
+  </wsdl:message>
+  <wsdl:message name="metCCSSSoapOut">
+    <wsdl:part name="parameters" element="tns:metCCSSResponse" />
+  </wsdl:message>
+  <wsdl:message name="metBancoSoapIn">
+    <wsdl:part name="parameters" element="tns:metBanco" />
+  </wsdl:message>
+  <wsdl:message name="metBancoSoapOut">
+    <wsdl:part name="parameters" element="tns:metBancoResponse" />
+  </wsdl:message>
+  <wsdl:message name="metAsociacionSoapIn">
+    <wsdl:part name="parameters" element="tns:metAsociacion" />
+  </wsdl:message>
+  <wsdl:message name="metAsociacionSoapOut">
+    <wsdl:part name="parameters" element="tns:metAsociacionResponse" />
+  </wsdl:message>
+  <wsdl:message name="metNetoSoapIn">
+    <wsdl:part name="parameters" element="tns:metNeto" />
+  </wsdl:message>
+  <wsdl:message name="metNetoSoapOut">
+    <wsdl:part name="parameters" element="tns:metNetoResponse" />
+  </wsdl:message>
+  <wsdl:message name="metBrutoHttpGetIn">
+    <wsdl:part name="intSalario" type="s:string" />
+    <wsdl:part name="intHoras" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metBrutoHttpGetOut">
+    <wsdl:part name="Body" element="tns:double" />
+  </wsdl:message>
+  <wsdl:message name="metCCSSHttpGetIn">
+    <wsdl:part name="intSalario" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metCCSSHttpGetOut">
+    <wsdl:part name="Body" element="tns:double" />
+  </wsdl:message>
+  <wsdl:message name="metBancoHttpGetIn">
+    <wsdl:part name="intSalario" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metBancoHttpGetOut">
+    <wsdl:part name="Body" element="tns:double" />
+  </wsdl:message>
+  <wsdl:message name="metAsociacionHttpGetIn">
+    <wsdl:part name="intSalario" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metAsociacionHttpGetOut">
+    <wsdl:part name="Body" element="tns:double" />
+  </wsdl:message>
+  <wsdl:message name="metNetoHttpGetIn">
+    <wsdl:part name="intBruto" type="s:string" />
+    <wsdl:part name="intCCSS" type="s:string" />
+    <wsdl:part name="intBanco" type="s:string" />
+    <wsdl:part name="intAsociacion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metNetoHttpGetOut">
+    <wsdl:part name="Body" element="tns:double" />
+  </wsdl:message>
+  <wsdl:message name="metBrutoHttpPostIn">
+    <wsdl:part name="intSalario" type="s:string" />
+    <wsdl:part name="intHoras" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metBrutoHttpPostOut">
+    <wsdl:part name="Body" element="tns:double" />
+  </wsdl:message>
+  <wsdl:message name="metCCSSHttpPostIn">
+    <wsdl:part name="intSalario" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metCCSSHttpPostOut">
+    <wsdl:part name="Body" element="tns:double" />
+  </wsdl:message>
+  <wsdl:message name="metBancoHttpPostIn">
+    <wsdl:part name="intSalario" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metBancoHttpPostOut">
+    <wsdl:part name="Body" element="tns:double" />
+  </wsdl:message>
+  <wsdl:message name="metAsociacionHttpPostIn">
+    <wsdl:part name="intSalario" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metAsociacionHttpPostOut">
+    <wsdl:part name="Body" element="tns:double" />
+  </wsdl:message>
+  <wsdl:message name="metNetoHttpPostIn">
+    <wsdl:part name="intBruto" type="s:string" />
+    <wsdl:part name="intCCSS" type="s:string" />
+    <wsdl:part name="intBanco" type="s:string" />
+    <wsdl:part name="intAsociacion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="metNetoHttpPostOut">
+    <wsdl:part name="Body" element="tns:double" />
+  </wsdl:message>
+  <wsdl:portType name="wsPlanillaSoap">
+    <wsdl:operation name="metBruto">
+      <wsdl:input message="tns:metBrutoSoapIn" />
+      <wsdl:output message="tns:metBrutoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metCCSS">
+      <wsdl:input message="tns:metCCSSSoapIn" />
+      <wsdl:output message="tns:metCCSSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metBanco">
+      <wsdl:input message="tns:metBancoSoapIn" />
+      <wsdl:output message="tns:metBancoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metAsociacion">
+      <wsdl:input message="tns:metAsociacionSoapIn" />
+      <wsdl:output message="tns:metAsociacionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metNeto">
+      <wsdl:input message="tns:metNetoSoapIn" />
+      <wsdl:output message="tns:metNetoSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="wsPlanillaHttpGet">
+    <wsdl:operation name="metBruto">
+      <wsdl:input message="tns:metBrutoHttpGetIn" />
+      <wsdl:output message="tns:metBrutoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metCCSS">
+      <wsdl:input message="tns:metCCSSHttpGetIn" />
+      <wsdl:output message="tns:metCCSSHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metBanco">
+      <wsdl:input message="tns:metBancoHttpGetIn" />
+      <wsdl:output message="tns:metBancoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metAsociacion">
+      <wsdl:input message="tns:metAsociacionHttpGetIn" />
+      <wsdl:output message="tns:metAsociacionHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metNeto">
+      <wsdl:input message="tns:metNetoHttpGetIn" />
+      <wsdl:output message="tns:metNetoHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="wsPlanillaHttpPost">
+    <wsdl:operation name="metBruto">
+      <wsdl:input message="tns:metBrutoHttpPostIn" />
+      <wsdl:output message="tns:metBrutoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metCCSS">
+      <wsdl:input message="tns:metCCSSHttpPostIn" />
+      <wsdl:output message="tns:metCCSSHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metBanco">
+      <wsdl:input message="tns:metBancoHttpPostIn" />
+      <wsdl:output message="tns:metBancoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metAsociacion">
+      <wsdl:input message="tns:metAsociacionHttpPostIn" />
+      <wsdl:output message="tns:metAsociacionHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="metNeto">
+      <wsdl:input message="tns:metNetoHttpPostIn" />
+      <wsdl:output message="tns:metNetoHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsPlanillaSoap" type="tns:wsPlanillaSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="metBruto">
+      <soap:operation soapAction="http://tempuri.org/metBruto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metCCSS">
+      <soap:operation soapAction="http://tempuri.org/metCCSS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metBanco">
+      <soap:operation soapAction="http://tempuri.org/metBanco" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metAsociacion">
+      <soap:operation soapAction="http://tempuri.org/metAsociacion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metNeto">
+      <soap:operation soapAction="http://tempuri.org/metNeto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsPlanillaSoap12" type="tns:wsPlanillaSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="metBruto">
+      <soap12:operation soapAction="http://tempuri.org/metBruto" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metCCSS">
+      <soap12:operation soapAction="http://tempuri.org/metCCSS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metBanco">
+      <soap12:operation soapAction="http://tempuri.org/metBanco" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metAsociacion">
+      <soap12:operation soapAction="http://tempuri.org/metAsociacion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metNeto">
+      <soap12:operation soapAction="http://tempuri.org/metNeto" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsPlanillaHttpGet" type="tns:wsPlanillaHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="metBruto">
+      <http:operation location="/metBruto" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metCCSS">
+      <http:operation location="/metCCSS" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metBanco">
+      <http:operation location="/metBanco" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metAsociacion">
+      <http:operation location="/metAsociacion" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metNeto">
+      <http:operation location="/metNeto" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsPlanillaHttpPost" type="tns:wsPlanillaHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="metBruto">
+      <http:operation location="/metBruto" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metCCSS">
+      <http:operation location="/metCCSS" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metBanco">
+      <http:operation location="/metBanco" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metAsociacion">
+      <http:operation location="/metAsociacion" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="metNeto">
+      <http:operation location="/metNeto" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsPlanilla">
+    <wsdl:port name="wsPlanillaSoap" binding="tns:wsPlanillaSoap">
+      <soap:address location="http://maynor.somee.com/wsPlanilla.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsPlanillaSoap12" binding="tns:wsPlanillaSoap12">
+      <soap12:address location="http://maynor.somee.com/wsPlanilla.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsPlanillaHttpGet" binding="tns:wsPlanillaHttpGet">
+      <http:address location="http://maynor.somee.com/wsPlanilla.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsPlanillaHttpPost" binding="tns:wsPlanillaHttpPost">
+      <http:address location="http://maynor.somee.com/wsPlanilla.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
